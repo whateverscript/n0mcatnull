@@ -4,57 +4,121 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Psiu... 🐾</title>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --cream: #FDF6EE;
-    --warm: #F5E6D3;
-    --rose: #EDCDD4;
-    --dusty: #D4A0B0;
-    --terra: #C47E90;
-    --dark: #3D2B1F;
-    --soft: #7A5C4E;
-    --accent: #E8829A;
-    --accent2: #F2A4B5;
-    --petal: #FBF0F3;
+    --primary:    #FF85A1;
+    --secondary:  #C9A0DC;
+    --accent:     #FFD6E0;
+    --peach:      #FFBF9B;
+    --text:       #5A2B45;
+    --text-light: #9C6B7A;
+    --card:       rgba(255,255,255,0.88);
+    --shadow:     rgba(255,133,161,0.3);
   }
 
   html, body {
     height: 100%;
-    font-family: 'Quicksand', sans-serif;
-    background: var(--cream);
-    color: var(--dark);
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
     overflow: hidden;
   }
 
-  /* soft floral grain bg */
-  body::before {
-    content: '';
+  body {
+    background: linear-gradient(135deg, #FFF0F5, #EFE0FF, #FFF0E0, #FFE4EF, #FFF0F5);
+    background-size: 400% 400%;
+    animation: gradientShift 10s ease infinite;
+  }
+
+  /* ── keyframes ── */
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes floatParticle {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.22; }
+    90%  { opacity: 0.22; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-10px); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    40%       { transform: translateY(-18px); }
+    60%       { transform: translateY(-8px); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.09); }
+  }
+
+  @keyframes pop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.14); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: scale(1.08) rotate(0deg); }
+    25%       { transform: scale(1.08) rotate(-4deg); }
+    75%       { transform: scale(1.08) rotate(4deg); }
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(28px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes rotateSlow {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes bowBounce {
+    0%, 100% { transform: translateX(-50%) rotate(-5deg) scale(1); }
+    50%       { transform: translateX(-50%) rotate(5deg) scale(1.12); }
+  }
+
+  @keyframes heartbeat {
+    0%, 70%, 100% { transform: scale(1); }
+    14%  { transform: scale(1.25); }
+    35%  { transform: scale(1.1); }
+  }
+
+  @keyframes shimmer {
+    0%   { left: -70%; }
+    100% { left: 130%; }
+  }
+
+  @keyframes dotPop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.6); }
+    100% { transform: scale(1.3); }
+  }
+
+  /* particles */
+  #particles-layer {
     position: fixed;
     inset: 0;
-    background:
-      radial-gradient(ellipse at 15% 20%, rgba(237,205,212,0.25) 0%, transparent 50%),
-      radial-gradient(ellipse at 85% 75%, rgba(242,164,181,0.2) 0%, transparent 50%),
-      radial-gradient(ellipse at 50% 50%, rgba(253,246,238,1) 0%, transparent 80%);
     pointer-events: none;
     z-index: 0;
   }
 
-  /* corner flourishes */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      radial-gradient(circle at 2% 2%, rgba(232,130,154,0.12) 0%, transparent 30%),
-      radial-gradient(circle at 98% 98%, rgba(232,130,154,0.12) 0%, transparent 30%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* PAW CANVAS */
+  /* paw canvas */
   #pawCanvas {
     position: fixed;
     inset: 0;
@@ -62,11 +126,11 @@
     z-index: 0;
   }
 
-  /* SCENE */
+  /* scene */
   .scene {
     position: relative;
     z-index: 1;
-    width: min(520px, 92vw);
+    width: min(480px, 93vw);
     margin: 0 auto;
     text-align: center;
     display: flex;
@@ -77,29 +141,51 @@
     padding: 1rem 0;
   }
 
-  /* STEP */
-  .step {
-    display: none;
+  /* card wrapper */
+  .card {
+    background: var(--card);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-radius: 28px;
+    padding: 1.8rem 1.6rem 2rem;
+    width: 100%;
+    box-shadow:
+      0 8px 32px var(--shadow),
+      0 2px 10px rgba(201,160,220,0.18);
+    border: 1.5px solid rgba(255,214,224,0.7);
+    display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.2rem;
-    animation: stepIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    gap: 1.3rem;
+  }
+
+  /* step */
+  .step {
+    display: none;
     width: 100%;
   }
 
-  .step.active { display: flex; }
-
-  @keyframes stepIn {
-    from { opacity: 0; transform: translateY(28px) scale(0.95); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
+  .step.active {
+    display: block;
+    animation: fadeInUp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   }
 
-  /* CAT IMAGE */
+  .step.active .card > * {
+    animation: fadeInUp 0.5s ease both;
+  }
+  .step.active .card > *:nth-child(1) { animation-delay: 0.05s; }
+  .step.active .card > *:nth-child(2) { animation-delay: 0.15s; }
+  .step.active .card > *:nth-child(3) { animation-delay: 0.25s; }
+  .step.active .card > *:nth-child(4) { animation-delay: 0.35s; }
+
+  /* cat image */
   .cat-wrap {
     position: relative;
-    width: min(270px, 62vw);
-    height: min(270px, 62vw);
+    width: min(200px, 54vw);
+    height: min(200px, 54vw);
     margin: 0 auto;
+    animation: float 3.2s ease-in-out infinite;
+    flex-shrink: 0;
   }
 
   .cat-wrap img {
@@ -107,108 +193,99 @@
     height: 100%;
     object-fit: cover;
     border-radius: 50%;
-    border: 5px solid white;
-    outline: 3px solid var(--rose);
+    border: 4px solid white;
+    outline: 3px solid var(--primary);
     box-shadow:
-      0 0 0 6px rgba(237,205,212,0.35),
-      0 12px 40px rgba(61,43,31,0.13);
-    transition: transform 0.35s ease;
+      0 0 0 7px rgba(255,133,161,0.18),
+      0 10px 36px rgba(90,43,69,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: block;
   }
 
-  .cat-wrap img:hover { transform: scale(1.04) rotate(1deg); }
-
-  /* dainty bow on top */
-  .bow {
-    position: absolute;
-    top: -18px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 1.8rem;
-    z-index: 3;
-    filter: drop-shadow(0 2px 4px rgba(61,43,31,0.12));
-    animation: bowBounce 2.5s ease-in-out infinite;
-  }
-  @keyframes bowBounce {
-    0%,100% { transform: translateX(-50%) rotate(-4deg); }
-    50%      { transform: translateX(-50%) rotate(4deg); }
+  .cat-wrap img:hover {
+    transform: scale(1.06) rotate(2deg);
+    box-shadow:
+      0 0 0 9px rgba(255,133,161,0.25),
+      0 14px 44px rgba(90,43,69,0.2);
   }
 
-  /* soft petals decoration around circle */
+  /* dashed orbit ring */
   .cat-wrap::before {
     content: '';
     position: absolute;
-    inset: -10px;
+    inset: -12px;
     border-radius: 50%;
-    border: 2px dashed rgba(237,205,212,0.6);
-    animation: rotateSlow 18s linear infinite;
+    border: 2px dashed rgba(255,133,161,0.45);
+    animation: rotateSlow 12s linear infinite;
     pointer-events: none;
   }
-  @keyframes rotateSlow { to { transform: rotate(360deg); } }
 
-  /* BUBBLE */
+  /* bow */
+  .bow {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.65rem;
+    z-index: 3;
+    filter: drop-shadow(0 2px 4px rgba(90,43,69,0.15));
+    animation: bowBounce 2s ease-in-out infinite;
+  }
+
+  /* bubble */
   .bubble {
-    background: white;
-    border: 1.5px solid var(--rose);
-    border-radius: 22px 22px 22px 6px;
+    background: rgba(255,255,255,0.93);
+    border: 1.5px solid rgba(255,185,205,0.75);
+    border-radius: 22px 22px 22px 8px;
     padding: 1rem 1.4rem;
-    max-width: 380px;
+    width: 100%;
     box-shadow:
-      0 4px 20px rgba(232,130,154,0.1),
-      0 1px 4px rgba(61,43,31,0.06);
+      0 4px 18px var(--shadow),
+      0 1px 4px rgba(90,43,69,0.05);
     position: relative;
+    overflow: hidden;
   }
 
   .bubble::before {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
+    inset: 0;
     border-radius: inherit;
-    background: linear-gradient(135deg, rgba(251,240,243,0.6) 0%, transparent 60%);
+    background: linear-gradient(135deg, rgba(255,214,224,0.35) 0%, transparent 55%);
     pointer-events: none;
   }
 
   .bubble p {
-    font-size: clamp(0.92rem, 3vw, 1.05rem);
-    line-height: 1.7;
-    color: var(--dark);
+    font-size: clamp(0.88rem, 2.8vw, 0.98rem);
+    line-height: 1.75;
+    color: var(--text);
+    font-weight: 600;
     position: relative;
   }
 
   .bubble .emoji-big {
-    font-size: 1.8rem;
+    font-size: 2rem;
     display: block;
     margin-bottom: 0.3rem;
+    animation: heartbeat 2.5s ease-in-out infinite;
   }
 
-  /* SIGN WRAP (last step) */
-  .sign-wrap {
-    position: relative;
-    width: min(340px, 82vw);
-    margin: 0 auto;
-  }
-
-  .sign-wrap img {
-    width: 100%;
-    border-radius: 20px;
-    border: 5px solid white;
-    outline: 3px solid var(--rose);
-    box-shadow: 0 10px 40px rgba(232,130,154,0.18), 0 4px 16px rgba(61,43,31,0.1);
-  }
-
-  /* BUTTON */
+  /* button */
   .btn {
-    background: linear-gradient(135deg, var(--accent) 0%, var(--terra) 100%);
+    background: linear-gradient(135deg, var(--primary) 0%, #FF5F8A 100%);
     color: white;
     border: none;
     border-radius: 50px;
-    padding: 0.78rem 2rem;
-    font-family: 'Quicksand', sans-serif;
-    font-size: 0.97rem;
-    font-weight: 700;
+    padding: 0.82rem 2.2rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
     cursor: pointer;
-    letter-spacing: 0.03em;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 4px 20px rgba(232,130,154,0.4), 0 2px 8px rgba(61,43,31,0.08);
+    letter-spacing: 0.02em;
+    transition: box-shadow 0.2s ease;
+    box-shadow:
+      0 4px 18px rgba(255,133,161,0.5),
+      0 2px 8px rgba(90,43,69,0.08);
     position: relative;
     overflow: hidden;
   }
@@ -216,110 +293,124 @@
   .btn::after {
     content: '';
     position: absolute;
-    top: 0; left: -60%;
-    width: 40%; height: 100%;
-    background: rgba(255,255,255,0.2);
+    top: 0;
+    left: -70%;
+    width: 40%;
+    height: 100%;
+    background: rgba(255,255,255,0.28);
     transform: skewX(-20deg);
-    transition: left 0.4s ease;
+    animation: shimmer 2.2s ease-in-out infinite;
   }
-  .btn:hover::after { left: 120%; }
-  .btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 28px rgba(232,130,154,0.5); }
-  .btn:active { transform: scale(0.97); }
 
-  /* PROGRESS DOTS */
+  .btn:hover {
+    animation: wiggle 0.45s ease-in-out;
+    box-shadow: 0 8px 28px rgba(255,133,161,0.65), 0 2px 8px rgba(90,43,69,0.1);
+  }
+
+  .btn:active {
+    animation: pop 0.28s ease forwards;
+  }
+
+  /* progress dots */
   .dots {
     display: flex;
     gap: 10px;
     justify-content: center;
-    margin-bottom: 1.2rem;
+    margin-bottom: 1rem;
   }
 
   .dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--rose);
-    transition: background 0.35s, transform 0.35s, width 0.35s;
+    background: var(--accent);
+    border: 1.5px solid rgba(255,133,161,0.3);
+    transition: background 0.3s, transform 0.3s, width 0.35s, border-radius 0.35s;
   }
 
   .dot.filled {
-    background: var(--accent);
+    background: var(--primary);
     transform: scale(1.3);
-    width: 18px;
+    width: 20px;
     border-radius: 4px;
+    border-color: var(--primary);
+    animation: dotPop 0.35s ease;
   }
 
-  /* HEADING */
+  /* heading */
   .step-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.3rem, 4.5vw, 1.85rem);
-    color: var(--dark);
-    line-height: 1.35;
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(1.05rem, 3.8vw, 1.45rem);
+    color: var(--text);
+    line-height: 1.5;
   }
 
   .step-title em {
-    color: var(--accent);
-    font-style: italic;
+    color: var(--primary);
+    font-style: normal;
   }
 
-  /* flourish divider */
+  /* flourish */
   .flourish {
-    color: var(--dusty);
-    font-size: 1rem;
-    letter-spacing: 0.5em;
-    opacity: 0.7;
-  }
-
-  /* final step */
-  .final-tag {
-    background: var(--petal);
-    border: 1.5px solid var(--rose);
-    border-radius: 16px;
-    padding: 0.7rem 1.3rem;
-    max-width: 320px;
-    font-size: 0.88rem;
-    color: var(--soft);
-    line-height: 1.6;
-    font-style: italic;
+    font-size: 1.15rem;
+    letter-spacing: 0.45em;
+    color: var(--primary);
+    animation: pulse 2s ease-in-out infinite;
+    display: block;
+    text-align: center;
   }
 
   /* name highlight */
   .name-pill {
     display: inline-block;
-    background: var(--petal);
-    border: 1.5px solid var(--rose);
+    background: linear-gradient(135deg, var(--accent), rgba(201,160,220,0.35));
+    border: 1.5px solid var(--primary);
     border-radius: 50px;
-    padding: 0.15rem 0.8rem;
-    font-weight: 700;
-    color: var(--terra);
+    padding: 0.18rem 0.9rem;
+    font-weight: 800;
+    color: var(--text);
+    font-family: 'Pacifico', cursive;
+    font-size: 0.82em;
+    letter-spacing: 0;
   }
 
   /* sign board (step-5) */
   .sign-board {
-    background: white;
-    border: 3px solid var(--rose);
-    border-radius: 20px;
-    padding: 1.6rem 2.2rem;
-    width: min(260px, 72vw);
+    background: rgba(255,255,255,0.93);
+    border: 3px solid var(--primary);
+    border-radius: 22px;
+    padding: 1.4rem 1.8rem;
+    width: min(240px, 68vw);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.6rem;
-    box-shadow: 0 8px 30px rgba(232,130,154,0.15), 0 2px 8px rgba(61,43,31,0.07);
+    gap: 0.55rem;
+    box-shadow: 0 8px 28px var(--shadow);
+    animation: pulse 2.5s ease-in-out infinite;
   }
-  .sign-emoji { font-size: 2.8rem; }
+
+  .sign-emoji {
+    font-size: 2.6rem;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
   .sign-text {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.15rem;
-    color: var(--terra);
-    line-height: 1.5;
-    font-style: italic;
+    font-family: 'Pacifico', cursive;
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* step-5 special layout */
+  #step-5 .card {
+    background: linear-gradient(135deg, rgba(255,240,245,0.95), rgba(239,224,255,0.95));
   }
 </style>
 </head>
 <body>
 
 <canvas id="pawCanvas"></canvas>
+<div id="particles-layer"></div>
 
 <div class="scene">
 
@@ -334,93 +425,142 @@
 
   <!-- STEP 0 -->
   <div class="step active" id="step-0">
-    <h1 class="step-title">Psiu... tem alguém aqui<br>que quer te ver <em>🐾</em></h1>
-    <div class="cat-wrap">
-      <span class="bow">🎀</span>
-      <img src="cat1.png" alt="Gatinho curioso">
+    <div class="card">
+      <h1 class="step-title">Psiu... tem alguém aqui<br>que quer te ver <em>🐾</em></h1>
+      <div class="cat-wrap">
+        <span class="bow">🎀</span>
+        <img src="cat1.png" alt="Gatinho curioso">
+      </div>
+      <div class="bubble">
+        <span class="emoji-big">👀</span>
+        <p>Oi, <span class="name-pill">Daphyne Coelho 🐰</span>! Tem uma visita surpresa aqui pra te fazer companhia. Você topa?</p>
+      </div>
+      <button class="btn" onclick="nextStep()">Claro que sim 🐾</button>
     </div>
-    <div class="bubble">
-      <span class="emoji-big">👀</span>
-      <p>Oi, <span class="name-pill">Daphyne Coelho 🐰</span>! Tem uma visita surpresa aqui pra te fazer companhia. Você topa?</p>
-    </div>
-    <button class="btn" onclick="nextStep()">Claro que sim 🐾</button>
   </div>
 
   <!-- STEP 1 -->
   <div class="step" id="step-1">
-    <div class="flourish">✦ ✦ ✦</div>
-    <div class="cat-wrap">
-      <span class="bow">🌸</span>
-      <img src="cat2.png" alt="Gatinho deitado">
+    <div class="card">
+      <span class="flourish">🐾 ✦ 🐾</span>
+      <div class="cat-wrap">
+        <span class="bow">🌸</span>
+        <img src="cat2.png" alt="Gatinho deitado">
+      </div>
+      <div class="bubble">
+        <span class="emoji-big">🌙</span>
+        <p>Eu penso em você nas horas mais aleatórias do dia. Tipo agora. E antes. E antes ainda.</p>
+      </div>
+      <button class="btn" onclick="nextStep()">Continua... 🐾</button>
     </div>
-    <div class="bubble">
-      <span class="emoji-big">🌙</span>
-      <p>Eu penso em você nas horas mais aleatórias do dia. Tipo agora. E antes. E antes ainda.</p>
-    </div>
-    <button class="btn" onclick="nextStep()">Continua... 🐾</button>
   </div>
 
   <!-- STEP 2 -->
   <div class="step" id="step-2">
-    <div class="flourish">✦ ✦ ✦</div>
-    <div class="cat-wrap">
-      <span class="bow">🎀</span>
-      <img src="cat3.png" alt="Gatinho sério">
+    <div class="card">
+      <span class="flourish">🌸 ✦ 🌸</span>
+      <div class="cat-wrap">
+        <span class="bow">🎀</span>
+        <img src="cat3.png" alt="Gatinho sério">
+      </div>
+      <div class="bubble">
+        <span class="emoji-big">🧐</span>
+        <p>Esse gatinho tá olhando pra você com total julgamento. Porque você é fofa demais e isso é injusto com o resto do mundo.</p>
+      </div>
+      <button class="btn" onclick="nextStep()">Ai que fofura 🐾</button>
     </div>
-    <div class="bubble">
-      <span class="emoji-big">🧐</span>
-      <p>Esse gatinho tá olhando pra você com total julgamento. Porque você é fofa demais e isso é injusto com o resto do mundo.</p>
-    </div>
-    <button class="btn" onclick="nextStep()">Ai que fofura 🐾</button>
   </div>
 
   <!-- STEP 3 -->
   <div class="step" id="step-3">
-    <div class="flourish">✦ ✦ ✦</div>
-    <div class="cat-wrap">
-      <span class="bow">🌸</span>
-      <img src="cat4.png" alt="Gatinho dormindo">
+    <div class="card">
+      <span class="flourish">✦ 🐾 ✦</span>
+      <div class="cat-wrap">
+        <span class="bow">🌸</span>
+        <img src="cat4.png" alt="Gatinho dormindo">
+      </div>
+      <div class="bubble">
+        <span class="emoji-big">💛</span>
+        <p>Esse tá dormindo sem culpa nenhuma. Eu tô aqui acordado pensando em você. Não tá sendo justo.</p>
+      </div>
+      <button class="btn" onclick="nextStep()">Que gatinho honesto 🐾</button>
     </div>
-    <div class="bubble">
-      <span class="emoji-big">💛</span>
-      <p>Esse tá dormindo sem culpa nenhuma. Eu tô aqui acordado pensando em você. Não tá sendo justo.</p>
-    </div>
-    <button class="btn" onclick="nextStep()">Que gatinho honesto 🐾</button>
   </div>
 
   <!-- STEP 4 -->
   <div class="step" id="step-4">
-    <div class="flourish">✦ ✦ ✦</div>
-    <div class="cat-wrap">
-      <span class="bow">🎀</span>
-      <img src="cat5.png" alt="Gatinho bravinho">
+    <div class="card">
+      <span class="flourish">🌸 🐾 🌸</span>
+      <div class="cat-wrap">
+        <span class="bow">🎀</span>
+        <img src="cat5.png" alt="Gatinho bravinho">
+      </div>
+      <div class="bubble">
+        <span class="emoji-big">😒</span>
+        <p>Esse tá te avisando que o próximo gato tem um pedido importante. Ele não aprova. Mas vai deixar passar.</p>
+      </div>
+      <button class="btn" onclick="nextStep()">Mas que pedido? 🐾</button>
     </div>
-    <div class="bubble">
-      <span class="emoji-big">😒</span>
-      <p>Esse tá te avisando que o próximo gato tem um pedido importante. Ele não aprova. Mas vai deixar passar.</p>
-    </div>
-    <button class="btn" onclick="nextStep()">Mas que pedido? 🐾</button>
   </div>
 
   <!-- STEP 5 — THE MOMENT -->
   <div class="step" id="step-5">
-    <div class="flourish">🌸 ✦ 🌸</div>
-    <div class="cat-wrap">
-      <span class="bow">📋</span>
-      <img src="cat6.png" alt="Gatinho com placa">
-    </div>
-    <div class="bubble">
-      <span class="emoji-big">😇</span>
-      <p>a Darlinha tem uma pedido importante. Eu não tenho nada a ver com isso, viu!?</p>
+    <div class="card">
+      <span class="flourish">🌸 ✦ 🌸</span>
+      <div class="cat-wrap">
+        <span class="bow">📋</span>
+        <img src="cat6.png" alt="Gatinho com placa">
+      </div>
+      <div class="bubble">
+        <span class="emoji-big">😇</span>
+        <p>a Darlinha tem uma pedido importante. Eu não tenho nada a ver com isso, viu!?</p>
+      </div>
     </div>
   </div>
 
-</div><!-- /.scene -->
+</div>
 
 <script>
 (function () {
   var current = 0;
   var total = 6;
+
+  function spawnParticles() {
+    var layer = document.getElementById('particles-layer');
+    var symbols = ['🐾', '♥', '✦', '🌸', '·', '🐱', '♡'];
+    var colors = ['#FF85A1', '#C9A0DC', '#FFBF9B', '#FF85A1', '#C9A0DC', '#FFB3C8'];
+    for (var i = 0; i < 30; i++) {
+      var el = document.createElement('span');
+      el.style.cssText =
+        'position:fixed;pointer-events:none;user-select:none;z-index:0;opacity:0;' +
+        'animation:floatParticle linear infinite;' +
+        'left:' + (Math.random() * 100) + 'vw;' +
+        'font-size:' + (Math.random() * 13 + 9) + 'px;' +
+        'color:' + colors[i % colors.length] + ';' +
+        'animation-duration:' + (Math.random() * 16 + 10) + 's;' +
+        'animation-delay:-' + (Math.random() * 16) + 's;';
+      el.textContent = symbols[i % symbols.length];
+      layer.appendChild(el);
+    }
+  }
+
+  function spawnConfetti(count) {
+    count = count || 65;
+    var colors = ['#FF85A1', '#C9A0DC', '#FFD6E0', '#FFBF9B', '#A8E6CF', '#FFF07C', '#FF6EA8', '#B8E0FF'];
+    for (var i = 0; i < count; i++) {
+      var el = document.createElement('div');
+      var size = Math.random() * 7 + 6;
+      el.style.cssText =
+        'position:fixed;top:-10px;border-radius:' + (Math.random() > 0.5 ? '50%' : '3px') + ';' +
+        'width:' + size + 'px;height:' + size + 'px;' +
+        'pointer-events:none;z-index:9999;' +
+        'left:' + (Math.random() * 100) + 'vw;' +
+        'background:' + colors[Math.floor(Math.random() * colors.length)] + ';' +
+        'animation:fall ' + (Math.random() * 2 + 1.5) + 's ' + (Math.random() * 0.5) + 's linear forwards;';
+      document.body.appendChild(el);
+      setTimeout(function (e) { e.remove(); }, 3600, el);
+    }
+  }
 
   window.nextStep = function () {
     if (current >= total - 1) return;
@@ -431,9 +571,12 @@
       var d = document.getElementById('d' + i);
       if (d) d.classList.toggle('filled', i === current);
     }
+    if (current === total - 1) {
+      setTimeout(function () { spawnConfetti(70); }, 300);
+    }
   };
 
-  /* ── paw canvas ── */
+  /* paw canvas */
   var canvas = document.getElementById('pawCanvas');
   var ctx = canvas.getContext('2d');
 
@@ -449,7 +592,7 @@
   function drawPaw(x, y, size, alpha) {
     ctx.save();
     ctx.globalAlpha = alpha;
-    ctx.fillStyle = '#D4A0B0';
+    ctx.fillStyle = '#FF85A1';
     ctx.beginPath();
     ctx.ellipse(x, y, size * 0.55, size * 0.45, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -469,9 +612,9 @@
     paws.push({
       x: 30 + Math.random() * (window.innerWidth - 60),
       y: window.innerHeight + 20,
-      vy: 0.4 + Math.random() * 0.7,
-      size: 7 + Math.random() * 9,
-      alpha: 0.1 + Math.random() * 0.18,
+      vy: 0.3 + Math.random() * 0.6,
+      size: 7 + Math.random() * 11,
+      alpha: 0.06 + Math.random() * 0.12,
       wx: Math.random() * Math.PI * 2,
       ws: (Math.random() - 0.5) * 0.04
     });
@@ -483,15 +626,16 @@
       var p = paws[i];
       p.y -= p.vy;
       p.wx += p.ws;
-      p.x += Math.sin(p.wx) * 0.4;
+      p.x += Math.sin(p.wx) * 0.5;
       drawPaw(p.x, p.y, p.size, p.alpha);
       if (p.y < -40) paws.splice(i, 1);
     }
     requestAnimationFrame(animate);
   }
 
-  setInterval(spawnPaw, 700);
+  setInterval(spawnPaw, 600);
   animate();
+  spawnParticles();
 })();
 </script>
 </body>
